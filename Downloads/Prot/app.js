@@ -2,7 +2,15 @@ const { useState, useEffect } = React;
 const RechartsLib = typeof Recharts !== 'undefined' ? Recharts : window.Recharts || {};
 const { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } = RechartsLib;
 const Lucide = typeof lucideReact !== 'undefined' ? lucideReact : window.lucideReact || {};
-const { Activity, CalendarCheck, FileText, HeartPulse, Settings, ShieldCheck, LogIn } = Lucide;
+const {
+  Activity = () => null,
+  CalendarCheck = () => null,
+  FileText = () => null,
+  HeartPulse = () => null,
+  Settings = () => null,
+  ShieldCheck = () => null,
+  LogIn = () => null
+} = Lucide;
 
 const initialState = {
   persona: 'patient',
@@ -229,14 +237,17 @@ function App() {
           </div>
           {mainPane()}
           <div className='mt-3 grid grid-cols-5 gap-2'>
-            {tabs.map((tab) => (
-              <button key={tab.key} onClick={() => setScreen(tab.key)} className={`py-2 rounded-xl border text-[11px] ${state.screen === tab.key ? 'bg-teal-600 text-white border-teal-400' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
-                <div className='flex flex-col items-center gap-1'>
-                  {tab.icon ? React.createElement(tab.icon, { size: 16 }) : null}
-                  {tab.label}
-                </div>
-              </button>
-            ))}
+            {tabs.map((tab) => {
+                const Icon = tab.icon || (() => null);
+                return (
+                  <button key={tab.key} onClick={() => setScreen(tab.key)} className={`py-2 rounded-xl border text-[11px] ${state.screen === tab.key ? 'bg-teal-600 text-white border-teal-400' : 'bg-slate-100 text-slate-600 border-slate-200'}`}>
+                    <div className='flex flex-col items-center gap-1'>
+                      {React.createElement(Icon, { size: 16 })}
+                      {tab.label}
+                    </div>
+                  </button>
+                );
+              })}
           </div>
         </div>
         <div className='iphone-home-indicator' />
