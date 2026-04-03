@@ -1,0 +1,50 @@
+:root { --bg: #f6f8fa; --surface: #fff; --text: #172026; --muted: #555; --primary: #0b5cff; --danger: #e03e3e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #f3f7fb; background: radial-gradient(circle at top, #0a1c33 0%, #02070f 42%, #000000 100%); }
+.app-container { width: min(100%, 420px); margin: 0 auto; padding: 0.75rem 0.9rem 1.2rem; }
+header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.4px; color: #ffffff; }
+header p { margin: .35rem 0 0.9rem; color: #b8cde4; }
+.top-row { display: flex; justify-content: space-between; align-items: center; }
+.top-row button { background: #d62828; border: none; color: #fff; border-radius: 6px; padding: 0.4rem 0.6rem; cursor: pointer; }
+
+
+/* Mobile look & feel */
+.login-screen { position: fixed; inset: 0; background: linear-gradient(180deg, rgba(4,12,29,0.96), rgba(1,3,9,0.99)), url('https://images.unsplash.com/photo-1530853278471-6d2625ef8484?auto=format&fit=crop&w=1500&q=80') no-repeat center/cover; display: flex; align-items: center; justify-content: center; z-index: 999; }
+.login-card { width: min(100%, 380px); background: rgba(10, 14, 22, 0.94); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); padding: 1.2rem; text-align: center; color: #f5f7fb; }
+.brand-logo { width: 100px; margin-bottom: 0.7rem; filter: brightness(0) invert(1); }
+.login-card h1 { margin: 0; font-size: 1.6rem; color: #fcfcff; text-transform: uppercase; letter-spacing: 1px; }
+.login-card p { margin: 0.5rem 0 1rem; color: #9ab7d2; }
+.role-options { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.role-btn { flex: 1; border: 1px solid rgba(255,255,255,0.24); background: rgba(255,255,255,0.08); color: #f0f3fb; border-radius: 8px; padding: 0.55rem; font-weight: 700; backdrop-filter: blur(4px); }
+.role-btn.active { background: rgba(245,48,71,0.9); color: #fff; border-color: rgba(255,255,255,0.45); }
+.login-card label { display: block; text-align: left; margin: 0.45rem 0 0.25rem; font-size: 0.88rem; color: #b3c9df; }
+.login-card input { width: 100%; padding: 0.62rem; border: 1px solid rgba(255,255,255,0.27); background: rgba(0,0,0,0.14); border-radius: 8px; color: #f9fcff; margin-bottom: 0.65rem; }
+.login-card input::placeholder { color: rgba(235,245,255,0.7); }
+.login-card button { width: 100%; padding: 0.66rem; border: none; border-radius: 8px; background: #d62828; color: #fff; font-weight: 700; margin-top: 0.3rem; box-shadow: 0 6px 16px rgba(214,40,40,0.4); }
+.login-card button:hover { transform: translateY(-1px); }
+.login-card .otp-section { margin-top: 0.85rem; }
+.login-card .otp-section p { margin: 0; color: #fff; font-size: 0.82rem; }
+.login-card .otp-section button { width: 100%; background: rgba(255,255,255,0.1); margin-top: 0.4rem; }
+.login-card .otp-section input { width: 100%; }
+.login-card .note { margin-top: 0.8rem; font-size: 0.76rem; color: #a1b6d6; }
+
+.section-hidden { display: none; }
+
+@media (max-width: 460px) { .app-container { padding: 0.6rem 0.6rem 0.9rem; } }
+
+.panel { background: var(--surface); border: 1px solid #dfe3e8; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.panel h2 { margin-top: 0; }
+label { display: block; margin-top: .8rem; font-weight: 600; }
+input[type="text"], textarea, input[type="url"], input[type="number"] { width: 100%; padding: .6rem; border: 1px solid #c3cbd7; border-radius: 8px; margin-top: .3rem; }
+button { border: none; background: var(--primary); color: white; border-radius: 8px; padding: .6rem 1rem; cursor: pointer; margin-top: .75rem; transition: filter .15s ease; }
+button:hover { filter: brightness(1.05); }
+button.danger { background: var(--danger); }
+.card { background: #f8f9fb; border: 1px dashed #c7d3e1; border-radius: 10px; padding: 1rem; margin-top: .75rem; }
+.persona-buttons { display: flex; gap: .6rem; flex-wrap: wrap; }
+.persona-option { background-color: #e9eefc; color: #0b5cff; border: 1px solid #b5c4ec; }
+.persona-option.active { background-color: #0b5cff; color: #fff; }
+.section-hidden { display: none; }
+#nextStepsList, #vitalsSummary, #labReportsList, #medList { min-height: 60px; }
+#shareUrl { width: 100%; margin-top: .75rem; }
+footer { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 1rem; }
+@media (max-width: 520px) { .link-box { grid-template-columns: 1fr; } }

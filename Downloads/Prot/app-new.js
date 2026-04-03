@@ -1,0 +1,2 @@
+const App = () => React.createElement('div', {style: {padding: '20px', color: '#0F6E56', fontSize: '22px'}}, 'Hello from Medanta');
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
